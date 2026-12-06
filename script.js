@@ -160,3 +160,73 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-35% 0px -55% 0px' });
 
 sections.forEach((section) => observer.observe(section));
+
+const topbar = document.querySelector('.topbar');
+const mobileNavToggle = document.getElementById('mobileNavToggle');
+const mainNav = document.getElementById('mainNavigation');
+let topbarHideTimeout = null;
+
+function setMobileNavOpen(open) {
+  topbar.classList.toggle('mobile-menu-open', open);
+  mobileNavToggle.setAttribute('aria-expanded', String(open));
+  mobileNavToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+}
+
+mobileNavToggle.addEventListener('click', () => {
+  setMobileNavOpen(mobileNavToggle.getAttribute('aria-expanded') !== 'true');
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', () => setMobileNavOpen(false));
+});
+
+document.addEventListener('click', (event) => {
+  if (!topbar.contains(event.target)) setMobileNavOpen(false);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mobileNavToggle.getAttribute('aria-expanded') === 'true') {
+    setMobileNavOpen(false);
+    mobileNavToggle.focus();
+  }
+});
+
+function scheduleTopbarHide() {
+  window.clearTimeout(topbarHideTimeout);
+  topbarHideTimeout = null;
+  if (window.scrollY === 0 || topbar.contains(document.activeElement)) return;
+
+  topbarHideTimeout = window.setTimeout(() => {
+    topbar.classList.remove('nav-open');
+    topbarHideTimeout = null;
+  }, 1000);
+}
+
+function showTopbarFromHover() {
+  topbar.classList.add('nav-open');
+  scheduleTopbarHide();
+}
+
+function showTopbarFromFocus() {
+  topbar.classList.add('nav-open');
+  if (topbarHideTimeout === null) scheduleTopbarHide();
+}
+
+function updateTopbarVisibility() {
+  const atTop = window.scrollY === 0;
+  document.body.classList.toggle('has-scrolled', !atTop);
+  if (atTop) {
+    topbar.classList.add('nav-open');
+    window.clearTimeout(topbarHideTimeout);
+    topbarHideTimeout = null;
+  } else if (topbar.classList.contains('nav-open')) {
+    if (topbarHideTimeout === null) scheduleTopbarHide();
+  }
+}
+
+['pointerenter', 'pointermove'].forEach((eventName) => {
+  topbar.addEventListener(eventName, showTopbarFromHover);
+});
+topbar.addEventListener('focusin', showTopbarFromFocus);
+window.addEventListener('scroll', updateTopbarVisibility, { passive: true });
+updateTopbarVisibility();
