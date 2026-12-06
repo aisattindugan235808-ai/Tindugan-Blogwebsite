@@ -43,18 +43,6 @@
         </div>
       </header>
 
-      <div class="music-widget-wrap" id="musicWidget">
-        <section class="spotify-widget music-player-panel" id="musicPlayerPanel" aria-label="Spotify player" aria-hidden="false">
-          <div class="music-widget-label"><span aria-hidden="true">♫</span> Your reading soundtrack</div>
-          <p class="music-player-status" id="musicPlayerStatus" aria-live="polite">Loading Spotify player…</p>
-          <div class="spotify-embed" id="spotifyEmbed"></div>
-        </section>
-        <button class="music-player-toggle" id="musicPlayerToggle" type="button" aria-label="Minimize music player" aria-expanded="true" aria-controls="musicPlayerPanel">
-          <span class="music-player-icon" aria-hidden="true">♫</span>
-          <span class="visually-hidden">Minimize music player</span>
-        </button>
-      </div>
-  
       <main>
         <section class="home-section page-section" id="home">
           <div class="hero-grid">
@@ -62,7 +50,24 @@
               <span class="eyebrow"><span class="status-dot"></span> CS STUDENT · HUMAN IN PROGRESS</span>
               <h1>Hi, I’m<br /><em>Joy.</em></h1>
               <p class="hero-description">A computer science student figuring things out one line of code, late-night study session, and little win at a time.</p>
-              <a class="primary-button" href="#about">Explore my journey <span aria-hidden="true">↘</span></a>
+              <div class="hero-actions">
+                <a class="primary-button" href="#about">Explore my journey <span aria-hidden="true">↘</span></a>
+                <div class="music-control" id="musicWidget">
+                  <span class="music-track-name">Long Live <small>by Taylor Swift</small></span>
+                  <button class="music-player-toggle" id="musicPlayerToggle" type="button" aria-label="Play Long Live by Taylor Swift" aria-pressed="false" disabled>
+                    <svg class="music-player-icon" aria-hidden="true" viewBox="0 0 32 32">
+                      <circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="1.5" />
+                      <circle cx="16" cy="16" r="3" fill="currentColor" />
+                      <circle cx="16" cy="16" r="1.25" fill="var(--surface-raised)" />
+                      <path d="M16 5v11M16 16l7.5-4.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <p class="music-player-status" id="musicPlayerStatus" role="status" aria-live="polite" hidden></p>
+              <div class="spotify-controller-host" aria-hidden="true">
+                <div id="spotifyEmbed"></div>
+              </div>
               <p class="hero-note"><span class="note-star">✳</span> collecting bugs, lessons &amp; good memories</p>
             </div>
             <div class="hero-portrait photo-frame" role="img" aria-label="Placeholder frame for your portrait photo">

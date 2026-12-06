@@ -33,18 +33,19 @@ modeToggle.addEventListener('click', () => {
 });
 
 const musicWidget = document.getElementById('musicWidget');
-const musicPlayerPanel = document.getElementById('musicPlayerPanel');
 const musicPlayerToggle = document.getElementById('musicPlayerToggle');
 const musicPlayerStatus = document.getElementById('musicPlayerStatus');
 const spotifyEmbed = document.getElementById('spotifyEmbed');
+let spotifyController = null;
 
 musicPlayerToggle.addEventListener('click', () => {
-  const expanded = musicPlayerToggle.getAttribute('aria-expanded') !== 'true';
-  musicWidget.classList.toggle('is-minimized', !expanded);
-  musicPlayerPanel.setAttribute('aria-hidden', String(!expanded));
-  musicPlayerToggle.setAttribute('aria-expanded', String(expanded));
-  musicPlayerToggle.setAttribute('aria-label', expanded ? 'Minimize music player' : 'Show music player');
-  musicPlayerToggle.querySelector('.visually-hidden').textContent = expanded ? 'Minimize music player' : 'Show music player';
+  if (!spotifyController) return;
+
+  if (musicWidget.classList.contains('is-playing')) {
+    spotifyController.pause();
+  } else {
+    spotifyController.resume();
+  }
 });
 
 window.onSpotifyIframeApiReady = (IFrameAPI) => {
@@ -55,17 +56,37 @@ window.onSpotifyIframeApiReady = (IFrameAPI) => {
     height: 152
   }, (controller) => {
     const iframe = spotifyEmbed.querySelector('iframe');
+    spotifyController = controller;
+    musicPlayerToggle.disabled = false;
     musicPlayerStatus.hidden = true;
 
+    const setMusicPlaying = (playing) => {
+      musicWidget.classList.toggle('is-playing', Boolean(playing));
+      musicPlayerToggle.setAttribute('aria-pressed', String(Boolean(playing)));
+      musicPlayerToggle.setAttribute(
+        'aria-label',
+        playing ? 'Pause Long Live by Taylor Swift' : 'Play Long Live by Taylor Swift'
+      );
+    };
+    setMusicPlaying(false);
+    if (iframe) iframe.setAttribute('tabindex', '-1');
+
+    controller.addListener('playback_started', () => setMusicPlaying(true));
+    controller.addListener('playback_resumed', () => setMusicPlaying(true));
+    controller.addListener('playback_paused', () => setMusicPlaying(false));
+    controller.addListener('playback_ended', () => setMusicPlaying(false));
     controller.addListener('playback_update', (event) => {
-      musicWidget.classList.toggle('is-playing', !event.data.isPaused && !event.data.isBuffering);
+      const data = event.data || {};
+      const atEnd = typeof data.position === 'number'
+        && typeof data.duration === 'number'
+        && data.duration > 0
+        && data.position >= data.duration - 250;
+      const isPlaying = data.isPaused === false
+        && data.isBuffering !== true
+        && !atEnd;
+      setMusicPlaying(isPlaying);
     });
 
-    window.addEventListener('resize', () => {
-      if (iframe) {
-        iframe.style.setProperty('width', `${Math.floor(spotifyEmbed.getBoundingClientRect().width)}px`, 'important');
-      }
-    });
   });
 };
 
@@ -74,6 +95,8 @@ spotifyApiScript.src = 'https://open.spotify.com/embed/iframe-api/v1';
 spotifyApiScript.async = true;
 spotifyApiScript.addEventListener('error', () => {
   musicPlayerStatus.textContent = 'Spotify player could not load. Check your connection.';
+  musicPlayerStatus.hidden = false;
+  musicPlayerToggle.disabled = true;
 });
 document.head.append(spotifyApiScript);
 
