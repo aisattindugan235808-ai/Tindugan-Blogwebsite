@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100b18" />
+    <title> I'm Justine Joy Tindugan — CS Student Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Your Name home"><span class="brand-mark">𐚁๋࣭⭑ֶָ֢</span><span>Joy<span class="brand-accent"></span></span></span></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="#home">Home</a>
+          <a class="nav-link" href="#about">My journey</a>
+          <a class="nav-link" href="#contact">Contact</a>
+        </nav>
+        <div class="topbar-actions">
+          <button class="mode-toggle" id="modeToggle" type="button" aria-label="Switch to light mode"><span class="mode-icon" aria-hidden="true">☼</span><span class="mode-label">Light mode</span></button>
+          <div class="theme-picker-wrap">
+            <button class="theme-picker-toggle" id="themePickerToggle" type="button" aria-label="Choose a color theme" aria-expanded="false" aria-controls="themePicker"><span class="theme-code-icon" aria-hidden="true">&lt;/&gt;</span><span class="theme-status-dot" aria-hidden="true"></span></button>
+            <div class="theme-picker" id="themePicker" aria-label="Choose a color theme" hidden>
+              <span class="theme-picker-title">PICK YOUR PIXEL</span>
+              <div class="swatches">
+                <button class="swatch" data-theme="red" type="button" aria-label="Red theme" title="Red"></button>
+                <button class="swatch" data-theme="blue" type="button" aria-label="Blue theme" title="Blue"></button>
+                <button class="swatch" data-theme="pink" type="button" aria-label="Pink theme" title="Pink"></button>
+                <button class="swatch selected" data-theme="purple" type="button" aria-label="Purple theme" title="Purple"></button>
+                <button class="swatch" data-theme="yellow" type="button" aria-label="Yellow theme" title="Yellow"></button>
+                <button class="swatch" data-theme="orange" type="button" aria-label="Orange theme" title="Orange"></button>
+                <button class="swatch" data-theme="green" type="button" aria-label="Green theme" title="Green"></button>
+              </div>
+              <span class="theme-picker-hint">choose a color ♡</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="music-widget-wrap">
+        <button class="music-widget-toggle" id="music-widget-toggle" type="button" aria-expanded="false" aria-controls="spotify-widget">
+          <span class="music-widget-music" aria-hidden="true"></span>
+          <span>Your reading soundtrack</span>
+          <span class="music-widget-note" aria-hidden="true">♫</span>
+        </button>
+        <div class="spotify-widget" id="spotify-widget" hidden>
+          <button class="spotify-widget-close" id="spotify-widget-close" type="button" aria-label="Close music player">×</button>
+          <p class="spotify-widget-title">a song for this little journey ♡</p>
+          <iframe
+            title="Spotify player for the selected song"
+            src="https://open.spotify.com/embed/track/4ewAfHYpDTzpW1GKO44CVP?utm_source=generator"
+            width="100%"
+            height="152"
+            frameborder="0"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+  
+      <main>
+        <section class="home-section page-section" id="home">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="eyebrow"><span class="status-dot"></span> CS STUDENT · HUMAN IN PROGRESS</span>
+              <h1>Hi, I’m<br /><em>Joy.</em></h1>
+              <p class="hero-description">A computer science student figuring things out one line of code, late-night study session, and little win at a time.</p>
+              <a class="primary-button" href="#about">Explore my journey <span aria-hidden="true">↘</span></a>
+              <p class="hero-note"><span class="note-star">✳</span> collecting bugs, lessons &amp; good memories</p>
+            </div>
+            <div class="hero-portrait photo-frame" role="img" aria-label="Placeholder frame for your portrait photo">
+              <div class="photo-placeholder"><span class="photo-mark" aria-hidden="true">＋</span><span>YOUR PHOTO HERE</span><small>replace this frame with your portrait</small></div>
+              <span class="frame-caption">A LITTLE INTRODUCTION · 2026</span>
+              <span class="portrait-sticker">be<br />curious<br /><b>♡</b></span>
+            </div>
+          </div>
+          <div class="home-note"><span class="eyebrow"> My favorite quote</span><p> Ignorance is a bliss.</p><span class="note-decoration" aria-hidden="true">✳</span></div>
+        </section>
+
+        <section class="about-section page-section" id="about">
+          <div class="section-intro"><span class="eyebrow">THE STORY SO FAR</span><h2>One year at a time,<br />one <em>lesson</em> at a time.</h2><p>Tap each note to read about the projects, people, challenges, and small victories that shaped my journey.</p></div>
+          <div class="journey-list">
+            <article class="journey-card">
+              <div class="year-label"><span>01</span><small>YEAR ONE</small></div>
+              <div class="journey-photo photo-frame"><div class="photo-placeholder"><span class="photo-mark">＋</span><span>FIRST YEAR PHOTO</span><small>add a memory from year one</small></div></div>
+              <div class="journey-copy"><span class="eyebrow">THE BEGINNING</span><h3>First year</h3><p class="journey-teaser">New campus, new code, and a whole new world to explore.</p><button class="reveal-button" type="button" aria-expanded="false" aria-controls="story-year-1">Open this chapter <span aria-hidden="true">＋</span></button><div class="story-text" id="story-year-1" hidden><p>My first year was all about learning how to learn. I met the building blocks of computer science, wrote my first programs, and discovered that errors are part of the process—not a reason to give up. I started finding my people and learning to trust my curiosity.</p><p><b>What I learned:</b> start small, ask questions, and celebrate every working line.</p></div></div>
+            </article>
+            <article class="journey-card">
+              <div class="year-label"><span>02</span><small>YEAR TWO</small></div>
+              <div class="journey-photo photo-frame"><div class="photo-placeholder"><span class="photo-mark">＋</span><span>SECOND YEAR PHOTO</span><small>add a memory from year two</small></div></div>
+              <div class="journey-copy"><span class="eyebrow">FINDING MY RHYTHM</span><h3>Second year</h3><p class="journey-teaser">Connecting the concepts and getting braver with bigger ideas.</p><button class="reveal-button" type="button" aria-expanded="false" aria-controls="story-year-2">Open this chapter <span aria-hidden="true">＋</span></button><div class="story-text" id="story-year-2" hidden><p>In my second year, the pieces began to connect. I explored more challenging topics, worked with classmates, and learned that solving a problem is often a team effort. I also got more comfortable being a beginner at something new.</p><p><b>What I learned:</b> progress grows when I stay curious and keep showing up.</p></div></div>
+            </article>
+            <article class="journey-card">
+              <div class="year-label"><span>03</span><small>YEAR THREE</small></div>
+              <div class="journey-photo photo-frame"><div class="photo-placeholder"><span class="photo-mark">＋</span><span>THIRD YEAR PHOTO</span><small>add a memory from year three</small></div></div>
+              <div class="journey-copy"><span class="eyebrow">MAKING IT REAL</span><h3>Third year</h3><p class="journey-teaser">Turning classroom knowledge into projects with purpose.</p><button class="reveal-button" type="button" aria-expanded="false" aria-controls="story-year-3">Open this chapter <span aria-hidden="true">＋</span></button><div class="story-text" id="story-year-3" hidden><p>My third year brought more hands-on work and a clearer picture of the kind of problems I want to solve. Projects challenged me to plan, collaborate, test, and try again. I learned that the best solution is not always the most complicated one.</p><p><b>What I learned:</b> build with care, and make room for feedback.</p></div></div>
+            </article>
+            <article class="journey-card">
+              <div class="year-label"><span>04</span><small>YEAR FOUR</small></div>
+              <div class="journey-photo photo-frame"><div class="photo-placeholder"><span class="photo-mark">＋</span><span>FOURTH YEAR PHOTO</span><small>add a memory from year four</small></div></div>
+              <div class="journey-copy"><span class="eyebrow">THE FINAL STRETCH</span><h3>Fourth year</h3><p class="journey-teaser">Bringing everything together and looking toward what’s next.</p><button class="reveal-button" type="button" aria-expanded="false" aria-controls="story-year-4">Open this chapter <span aria-hidden="true">＋</span></button><div class="story-text" id="story-year-4" hidden><p>My fourth year is about bringing my skills together, finishing meaningful work, and preparing for the next chapter. I’m learning to look back with pride while staying open to all the things I have yet to discover.</p><p><b>What I’m carrying forward:</b> confidence, resilience, and a willingness to keep learning.</p></div></div>
+            </article>
+            <article class="journey-card">
+              <div class="year-label"><span>05</span><small>ON-THE-JOB TRAINING</small></div>
+              <div class="journey-photo photo-frame"><div class="photo-placeholder"><span class="photo-mark">＋</span><span>OJT EXPERIENCE PHOTO</span><small>add a favorite OJT moment</small></div></div>
+              <div class="journey-copy"><span class="eyebrow">OUT IN THE WORLD</span><h3>OJT experience</h3><p class="journey-teaser">Learning how the work happens beyond the classroom.</p><button class="reveal-button" type="button" aria-expanded="false" aria-controls="story-ojt">Open this chapter <span aria-hidden="true">＋</span></button><div class="story-text" id="story-ojt" hidden><p>My on-the-job training gave me the chance to experience a professional team, learn from people with different perspectives, and see how classroom concepts translate into real work. It taught me to communicate clearly, take initiative, and stay adaptable.</p><p><b>What I learned:</b> every task is an opportunity to grow and contribute.</p></div></div>
+            </article>
+          </div>
+          <div class="reflection-card">
+            <span class="eyebrow">A NOTE TO MY FUTURE SELF</span>
+            <h3>The final <em>reflection.</em></h3>
+            <p class="reflection-preview">A few words about how far I’ve come and the person I’m still becoming.</p>
+            <button class="primary-button reveal-button" type="button" aria-expanded="false" aria-controls="final-reflection">Read my reflection <span aria-hidden="true">↘</span></button>
+            <div class="reflection-text story-text" id="final-reflection" hidden>
+              <p>Four years ago, I entered campus nervous and uncertain. My first year was all about adjusting to independence and making friends who became my family. The next years brought tough classes, endless projects, and moments of self-doubt, yet small joys kept me pushing forward.</p>
+              <p>Looking back, my journey in computer science has been about more than learning languages, tools, or theories. It has taught me patience when things don’t work, courage to ask for help, and the joy of creating something with other people.</p>
+              <p>I’m proud of every version of me that kept going: the beginner, the problem‑solver, the teammate, and the student still asking “what if?” I don’t need to know exactly where the road leads. I’m ready to keep learning, keep building, and bring a little kindness to whatever I make next.</p>
+              <p>Now nearing graduation, it all feels surreal. Every struggle and happy memory shaped me into a stronger person. Though the real world will bring new challenges, I will always cherish these unforgettable college years. 🎓</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="contact-section page-section" id="contact">
+          <div class="contact-card"><span class="contact-decoration" aria-hidden="true">✳</span><span class="eyebrow">LET’S CONNECT</span><h2>Have a thought?<br /><em>My inbox is open.</em></h2><p>Have a project idea, a favorite study playlist, or just want to say hello? Find me here.</p>
+            <section class="comment-board" aria-labelledby="comments-title">
+              <h3 id="comments-title">Leave a little note~ </h3>
+              <h4 id="comments-title">✌︎˶╹ꇴ╹˶✌︎</h4>
+              <p>Comments appear anonymously.</p>
+              <form class="comment-form" id="commentForm">
+                <label class="visually-hidden" for="commentText">Your comment</label>
+                <textarea id="commentText" name="comment" rows="3" maxlength="500" placeholder="Write a kind thought or comment…" required></textarea>
+                <button class="primary-button" type="submit">Post comment <span aria-hidden="true">↗</span></button>
+              </form>
+              <div class="comment-list" id="commentList" aria-live="polite"></div>
+            </section>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:hello@example.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>tindugan.jj@gmail.com</span></a>
+              <a class="contact-link" href="tel:+10000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 10 3l1.6 4-2 1.7a15 15 0 0 0 5.7 5.7l1.7-2 4 1.6-.5 3c-.2 1.2-1.3 2.1-2.5 2-7.5-.7-13.4-6.6-14.1-14.1-.1-1.2.8-2.3 2.1-2.4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>+63 (976) 159-8168</span></a>
+            </div>
+            <span class="contact-footnote"> ♡ </span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark">𐚁๋࣭⭑ֶָ֢</span><span> Joy <span class="brand-accent"> </span></span></a><span>made with curiosity &amp; a questionable amount of caffeine (๑¯◡¯๑)</span><a href="#home" class="back-top">BACK TO TOP ↑</a></footer>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
