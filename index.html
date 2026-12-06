@@ -43,25 +43,16 @@
         </div>
       </header>
 
-      <div class="music-widget-wrap">
-        <button class="music-widget-toggle" id="music-widget-toggle" type="button" aria-expanded="false" aria-controls="spotify-widget">
-          <span class="music-widget-music" aria-hidden="true"></span>
-          <span>Your reading soundtrack</span>
-          <span class="music-widget-note" aria-hidden="true">♫</span>
+      <div class="music-widget-wrap" id="musicWidget">
+        <section class="spotify-widget music-player-panel" id="musicPlayerPanel" aria-label="Spotify player" aria-hidden="false">
+          <div class="music-widget-label"><span aria-hidden="true">♫</span> Your reading soundtrack</div>
+          <p class="music-player-status" id="musicPlayerStatus" aria-live="polite">Loading Spotify player…</p>
+          <div class="spotify-embed" id="spotifyEmbed"></div>
+        </section>
+        <button class="music-player-toggle" id="musicPlayerToggle" type="button" aria-label="Minimize music player" aria-expanded="true" aria-controls="musicPlayerPanel">
+          <span class="music-player-icon" aria-hidden="true">♫</span>
+          <span class="visually-hidden">Minimize music player</span>
         </button>
-        <div class="spotify-widget" id="spotify-widget" hidden>
-          <button class="spotify-widget-close" id="spotify-widget-close" type="button" aria-label="Close music player">×</button>
-          <p class="spotify-widget-title">a song for this little journey ♡</p>
-          <iframe
-            title="Spotify player for the selected song"
-            src="https://open.spotify.com/embed/track/4ewAfHYpDTzpW1GKO44CVP?utm_source=generator"
-            width="100%"
-            height="152"
-            frameborder="0"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-          </iframe>
-        </div>
       </div>
   
       <main>

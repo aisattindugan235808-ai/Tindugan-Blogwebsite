@@ -32,23 +32,50 @@ modeToggle.addEventListener('click', () => {
   setMode(root.dataset.mode === 'light' ? 'dark' : 'light');
 });
 
-const musicToggle = document.getElementById('music-widget-toggle');
-const spotifyWidget = document.getElementById('spotify-widget');
-const musicClose = document.getElementById('spotify-widget-close');
+const musicWidget = document.getElementById('musicWidget');
+const musicPlayerPanel = document.getElementById('musicPlayerPanel');
+const musicPlayerToggle = document.getElementById('musicPlayerToggle');
+const musicPlayerStatus = document.getElementById('musicPlayerStatus');
+const spotifyEmbed = document.getElementById('spotifyEmbed');
 
-function setMusicWidgetOpen(open) {
-  musicToggle.setAttribute('aria-expanded', String(open));
-  spotifyWidget.hidden = !open;
-}
-
-musicToggle.addEventListener('click', () => {
-  setMusicWidgetOpen(musicToggle.getAttribute('aria-expanded') !== 'true');
+musicPlayerToggle.addEventListener('click', () => {
+  const expanded = musicPlayerToggle.getAttribute('aria-expanded') !== 'true';
+  musicWidget.classList.toggle('is-minimized', !expanded);
+  musicPlayerPanel.setAttribute('aria-hidden', String(!expanded));
+  musicPlayerToggle.setAttribute('aria-expanded', String(expanded));
+  musicPlayerToggle.setAttribute('aria-label', expanded ? 'Minimize music player' : 'Show music player');
+  musicPlayerToggle.querySelector('.visually-hidden').textContent = expanded ? 'Minimize music player' : 'Show music player';
 });
 
-musicClose.addEventListener('click', () => setMusicWidgetOpen(false));
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !spotifyWidget.hidden) setMusicWidgetOpen(false);
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  const width = Math.floor(spotifyEmbed.getBoundingClientRect().width);
+  IFrameAPI.createController(spotifyEmbed, {
+    uri: 'spotify:track:4ewAfHYpDTzpW1GKO44CVP',
+    width,
+    height: 152
+  }, (controller) => {
+    const iframe = spotifyEmbed.querySelector('iframe');
+    musicPlayerStatus.hidden = true;
+
+    controller.addListener('playback_update', (event) => {
+      musicWidget.classList.toggle('is-playing', !event.data.isPaused && !event.data.isBuffering);
+    });
+
+    window.addEventListener('resize', () => {
+      if (iframe) {
+        iframe.style.setProperty('width', `${Math.floor(spotifyEmbed.getBoundingClientRect().width)}px`, 'important');
+      }
+    });
+  });
+};
+
+const spotifyApiScript = document.createElement('script');
+spotifyApiScript.src = 'https://open.spotify.com/embed/iframe-api/v1';
+spotifyApiScript.async = true;
+spotifyApiScript.addEventListener('error', () => {
+  musicPlayerStatus.textContent = 'Spotify player could not load. Check your connection.';
 });
+document.head.append(spotifyApiScript);
 
 const themePickerToggle = document.getElementById('themePickerToggle');
 const themePicker = document.getElementById('themePicker');
