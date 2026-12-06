@@ -186,3 +186,12 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .theme-picker .swatch.selected{outline-offset:3px}
 @media(max-width:420px){.topbar-actions{order:2;gap:7px}.mode-toggle{margin-left:0}.theme-picker{right:0}}
 
+.site-shell{padding-top:83px}
+.topbar{position:fixed;z-index:30;top:0;left:50%;width:calc(min(100vw,1440px) - clamp(72px,8vw,126px) - clamp(72px,8vw,126px));background:var(--page);box-shadow:0 8px 20px rgba(0,0,0,.12);transform:translate(-50%,calc(-100% + 8px));transition:transform .25s ease}
+.topbar:hover,.topbar:focus-within{transform:translate(-50%,0)}
+@media(min-width:1001px){.site-shell{padding-top:88px}}
+@media(max-width:850px){.topbar{width:90vw}}
+@media(max-width:650px){.site-shell{padding-top:70px}.topbar{left:18px;right:18px;width:auto;transform:translateY(calc(-100% + 8px))}.topbar:hover,.topbar:focus-within{transform:translateY(0)}}
+@media(max-width:420px){.site-shell{padding-top:105px}.topbar{left:14px;right:14px}}
+@media(prefers-reduced-motion:reduce){.topbar{transition:none}}
+
