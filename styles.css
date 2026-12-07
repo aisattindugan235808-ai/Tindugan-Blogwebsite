@@ -234,21 +234,22 @@ body.has-scrolled .topbar.nav-open,body.has-scrolled .topbar:focus-within,body.h
   .main-nav .nav-link{padding:10px 12px;font-size:12px}
 }
 
-.ojt-card{width:100%;max-width:900px;justify-self:center;grid-template-columns:84px clamp(180px,16vw,225px) minmax(0,1fr);grid-template-areas:"year photos details";align-items:stretch;gap:20px 30px}
+.ojt-card{width:100%;max-width:1100px;justify-self:center;grid-template-columns:84px clamp(280px,24vw,390px) minmax(0,1fr);grid-template-areas:"year photos details";align-items:stretch;gap:20px 30px}
 .ojt-year-label{grid-area:year;align-self:center}
 .ojt-details{grid-area:details;display:flex;width:100%;min-width:0;flex-direction:column;justify-content:center;gap:16px}
 .ojt-heading{display:flex;flex-direction:column;align-items:flex-start}
 .ojt-heading-copy h3{margin:5px 0 0;font:500 27px/1.2 var(--serif)}
 .ojt-heading .journey-teaser{margin:8px 0 0}
 .journey-photo.ojt-photo-column{grid-area:photos;display:flex;width:100%;height:auto;max-width:100%;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:none;box-shadow:none;overflow:visible}
-.ojt-photo-item{width:min(100%,320px);aspect-ratio:1/1;overflow:hidden}
+.ojt-photo-item{width:100%;height:clamp(160px,24vw,250px);overflow:hidden}
 .ojt-photo-item img{display:block;width:100%;height:100%;object-fit:contain}
 .ojt-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
 .ojt-copy .reveal-button{margin-top:0}
 @media(max-width:650px){
-  .ojt-card{grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"year details" "photos photos" "copy copy";gap:16px}
+  .ojt-card{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"year details" ". photos" "copy copy";column-gap:12px;row-gap:16px}
   .ojt-details{display:contents}
   .ojt-year-label{align-self:start}
+  .journey-photo.ojt-photo-column{grid-column:1/-1;width:calc(100% - 60px);justify-self:center}
   .ojt-heading{grid-area:details}
   .ojt-copy{grid-area:copy}
   .ojt-heading-copy h3{font-size:25px}
