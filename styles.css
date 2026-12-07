@@ -91,8 +91,8 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 .home-note .eyebrow,.home-note p,.home-note .note-decoration{position:relative;z-index:1}
 .home-note .eyebrow{color:var(--accent)}
 .home-note p{font-size:21px}
-.home-note .note-decoration{top:20px;right:27px;text-shadow:0 0 14px var(--accent-glow)}
-@media(max-width:650px){.home-note{padding:22px 20px;margin-bottom:54px}.home-note p{font-size:18px}.home-note .note-decoration{right:18px;top:17px}}
+.home-note .note-decoration{top:auto;right:auto;display:block;width:max-content;margin:8px auto 0;text-shadow:0 0 14px var(--accent-glow)}
+@media(max-width:650px){.home-note{padding:22px 20px;margin-bottom:54px}.home-note p{font-size:18px}.home-note .note-decoration{right:auto;top:auto}}
 
 /* Let the favorite-quote card grow with its text while staying centered. */
 .home-note{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;text-align:center}
