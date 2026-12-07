@@ -128,12 +128,68 @@ document.querySelectorAll('.swatch').forEach((button) => {
   });
 });
 
+const storyPanelAnimations = new WeakMap();
+const galleryControls = new WeakMap();
+const collapsedStoryPanelState = {
+  height: '0px',
+  opacity: 0,
+  paddingTop: '0px',
+  paddingBottom: '0px',
+  marginTop: '0px',
+  borderLeftWidth: '0px',
+  transform: 'translateY(-6px)'
+};
+
+function getStoryPanelState(panel) {
+  const styles = window.getComputedStyle(panel);
+  return {
+    height: `${panel.getBoundingClientRect().height}px`,
+    opacity: styles.opacity,
+    paddingTop: styles.paddingTop,
+    paddingBottom: styles.paddingBottom,
+    marginTop: styles.marginTop,
+    borderLeftWidth: styles.borderLeftWidth,
+    transform: styles.transform === 'none' ? 'translateY(0px)' : styles.transform
+  };
+}
+
+function animateStoryPanel(panel, opening, onComplete) {
+  const previousAnimation = storyPanelAnimations.get(panel);
+  const wasHidden = panel.hidden;
+  const startState = wasHidden ? collapsedStoryPanelState : getStoryPanelState(panel);
+  if (previousAnimation) previousAnimation.cancel();
+
+  panel.hidden = false;
+  const endState = opening ? getStoryPanelState(panel) : collapsedStoryPanelState;
+  panel.style.overflow = 'hidden';
+  const animation = panel.animate([startState, endState], {
+    duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 260,
+    easing: opening ? 'ease-out' : 'ease-in',
+    fill: 'both'
+  });
+  storyPanelAnimations.set(panel, animation);
+
+  animation.onfinish = () => {
+    if (storyPanelAnimations.get(panel) !== animation) return;
+    panel.hidden = !opening;
+    panel.style.removeProperty('overflow');
+    animation.cancel();
+    storyPanelAnimations.delete(panel);
+    if (onComplete) onComplete();
+  };
+}
+
 document.querySelectorAll('.reveal-button').forEach((button) => {
   button.addEventListener('click', () => {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
     const isExpanded = button.getAttribute('aria-expanded') === 'true';
+    const gallery = button.closest('.journey-card')?.querySelector('.journey-photo-gallery');
+    const galleryControl = gallery ? galleryControls.get(gallery) : null;
     button.setAttribute('aria-expanded', String(!isExpanded));
-    panel.hidden = isExpanded;
+    if (!isExpanded && galleryControl) galleryControl.pauseForReading();
+    animateStoryPanel(panel, !isExpanded, () => {
+      if (isExpanded && galleryControl) galleryControl.resumeAfterReading();
+    });
     const label = button.querySelector('span');
     if (button.classList.contains('primary-button')) {
       button.firstChild.textContent = isExpanded ? 'Read my reflection ' : 'Hide my reflection ';
@@ -210,6 +266,162 @@ const observer = new IntersectionObserver((entries) => {
 }, { rootMargin: '-35% 0px -55% 0px' });
 
 sections.forEach((section) => observer.observe(section));
+
+document.querySelectorAll('.journey-photo-gallery').forEach((gallery) => {
+  const galleryImages = Array.from(gallery.querySelectorAll('img'));
+  if (!galleryImages.length) return;
+  let autoplayTimer;
+  let resumeTimer;
+  let autoScrollFallbackTimer;
+  let isAutoScrolling = false;
+  let isHovered = false;
+  let isFocused = false;
+  let isVisible = false;
+  let interactionPaused = false;
+  let scrollDirection = 1;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function canAutoScroll() {
+    return !gallery.classList.contains('is-reading')
+      && isVisible
+      && !document.hidden
+      && !isHovered
+      && !isFocused
+      && !interactionPaused
+      && !reducedMotionQuery.matches;
+  }
+
+  function scheduleAutoplay(delay = 1500) {
+    window.clearTimeout(autoplayTimer);
+    if (canAutoScroll()) autoplayTimer = window.setTimeout(advanceGallery, delay);
+  }
+
+  function pauseAutoplay() {
+    interactionPaused = true;
+    window.clearTimeout(autoplayTimer);
+    window.clearTimeout(resumeTimer);
+    if (isAutoScrolling) {
+      window.clearTimeout(autoScrollFallbackTimer);
+      isAutoScrolling = false;
+      const currentScrollTop = gallery.scrollTop;
+      gallery.style.scrollBehavior = 'auto';
+      gallery.scrollTop = currentScrollTop;
+      gallery.style.removeProperty('scroll-behavior');
+    }
+  }
+
+  function resumeAutoplayAfterIdle() {
+    window.clearTimeout(resumeTimer);
+    if (isHovered || isFocused) return;
+    resumeTimer = window.setTimeout(() => {
+      interactionPaused = false;
+      scheduleAutoplay();
+    }, 2500);
+  }
+
+  function finishAutoScroll() {
+    if (!isAutoScrolling) return;
+    window.clearTimeout(autoScrollFallbackTimer);
+    isAutoScrolling = false;
+    scheduleAutoplay();
+  }
+
+  function getActiveGalleryImage() {
+    const galleryCenter = gallery.scrollTop + gallery.clientHeight / 2;
+    return galleryImages.reduce((closest, image) => (
+      Math.abs(image.offsetTop + image.clientHeight / 2 - galleryCenter)
+        < Math.abs(closest.offsetTop + closest.clientHeight / 2 - galleryCenter)
+        ? image
+        : closest
+    ), galleryImages[0]);
+  }
+
+  function advanceGallery() {
+    if (!canAutoScroll()) return;
+
+    const activeImage = getActiveGalleryImage();
+    const activeIndex = galleryImages.indexOf(activeImage);
+    let nextIndex = activeIndex + scrollDirection;
+    if (nextIndex >= galleryImages.length) {
+      scrollDirection = -1;
+      nextIndex = galleryImages.length - 2;
+    } else if (nextIndex < 0) {
+      scrollDirection = 1;
+      nextIndex = 1;
+    }
+
+    const nextImage = galleryImages[nextIndex];
+    const targetTop = nextImage.offsetTop + nextImage.clientHeight / 2 - gallery.clientHeight / 2;
+    isAutoScrolling = true;
+    gallery.scrollTo({
+      top: Math.max(0, Math.min(targetTop, gallery.scrollHeight - gallery.clientHeight)),
+      behavior: 'smooth'
+    });
+    autoScrollFallbackTimer = window.setTimeout(finishAutoScroll, 1000);
+  }
+
+  gallery.addEventListener('scroll', () => {
+    if (!isAutoScrolling) {
+      pauseAutoplay();
+      resumeAutoplayAfterIdle();
+    }
+  }, { passive: true });
+  gallery.addEventListener('scrollend', finishAutoScroll);
+  gallery.addEventListener('pointerenter', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    isHovered = true;
+    pauseAutoplay();
+  });
+  gallery.addEventListener('pointerleave', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    isHovered = false;
+    resumeAutoplayAfterIdle();
+  });
+  gallery.addEventListener('pointerdown', pauseAutoplay);
+  gallery.addEventListener('pointerup', resumeAutoplayAfterIdle);
+  gallery.addEventListener('pointercancel', resumeAutoplayAfterIdle);
+  gallery.addEventListener('wheel', () => {
+    pauseAutoplay();
+    resumeAutoplayAfterIdle();
+  }, { passive: true });
+  gallery.addEventListener('keydown', () => {
+    pauseAutoplay();
+    resumeAutoplayAfterIdle();
+  });
+  gallery.addEventListener('focusin', () => {
+    isFocused = true;
+    pauseAutoplay();
+  });
+  gallery.addEventListener('focusout', (event) => {
+    if (gallery.contains(event.relatedTarget)) return;
+    isFocused = false;
+    resumeAutoplayAfterIdle();
+  });
+  const visibilityObserver = new IntersectionObserver((entries) => {
+    isVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.25;
+    if (isVisible) scheduleAutoplay();
+    else window.clearTimeout(autoplayTimer);
+  }, { threshold: 0.25 });
+  visibilityObserver.observe(gallery);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) window.clearTimeout(autoplayTimer);
+    else scheduleAutoplay();
+  });
+  reducedMotionQuery.addEventListener('change', () => {
+    if (reducedMotionQuery.matches) window.clearTimeout(autoplayTimer);
+    else scheduleAutoplay();
+  });
+  galleryControls.set(gallery, {
+    pauseForReading() {
+      gallery.classList.add('is-reading');
+      pauseAutoplay();
+    },
+    resumeAfterReading() {
+      gallery.classList.remove('is-reading');
+      resumeAutoplayAfterIdle();
+    }
+  });
+});
 
 const topbar = document.querySelector('.topbar');
 const mobileNavToggle = document.getElementById('mobileNavToggle');

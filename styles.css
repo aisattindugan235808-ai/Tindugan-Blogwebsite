@@ -155,6 +155,18 @@ button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid va
 }
 
 /* Roomier composition for desktop and larger laptop screens. */
+/* Introduction portrait */
+.hero-portrait{overflow:visible}
+.intro-photo{position:absolute;z-index:1;inset:9px;display:block;width:calc(100% - 18px);height:calc(100% - 18px);object-fit:cover;object-position:center 32%}
+.hero-portrait .frame-caption{z-index:3;left:20px;bottom:20px;padding:5px 8px;border-radius:2px;background:rgba(16,11,24,.78);color:#fff;box-shadow:0 3px 12px rgba(0,0,0,.35)}
+.hero-portrait .portrait-sticker{z-index:4}
+
+/* Vertically scrollable first-year photo gallery */
+.journey-photo.journey-photo-gallery{width:100%;height:clamp(160px,24vw,250px);max-width:100%;transition:none}
+.journey-photo-gallery{padding:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-y;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.journey-photo-gallery img{display:block;width:100%;height:100%;background:var(--surface-raised);object-fit:contain;scroll-snap-align:center;scroll-snap-stop:always}
+.journey-photo-gallery:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.journey-photo-gallery::-webkit-scrollbar{display:none}
 @media (min-width:1001px){
   .site-shell{padding-inline:clamp(72px,8vw,126px)}
   .topbar{height:88px}
